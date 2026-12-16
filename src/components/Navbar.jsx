@@ -1,3 +1,12 @@
+import { Link, NavLink } from 'react-router-dom'
+
+const navigationItems = [
+  { to: '/', label: 'Inicio', end: true },
+  { to: '/explorar', label: 'Explorar' },
+  { to: '/coleccion', label: 'Mi Colección' },
+  { to: '/estadisticas', label: 'Estadísticas' },
+]
+
 function Navbar() {
   return (
     <nav
@@ -5,13 +14,13 @@ function Navbar() {
       aria-label="Navegación principal"
     >
       <div className="container">
-        <a className="navbar-brand d-flex align-items-center gap-2" href="/">
+        <Link className="navbar-brand d-flex align-items-center gap-2" to="/">
           <i
             className="bi bi-controller nintentrack-brand-icon"
             aria-hidden="true"
           ></i>
           <span>NintenTrack</span>
-        </a>
+        </Link>
         <button
           className="navbar-toggler"
           type="button"
@@ -25,34 +34,27 @@ function Navbar() {
         </button>
         <div className="collapse navbar-collapse" id="nintentrackNavigation">
           <ul className="navbar-nav mx-auto mb-2 mb-lg-0">
-            <li className="nav-item">
-              <a className="nav-link active" aria-current="page" href="/">
-                Inicio
-              </a>
-            </li>
-            <li className="nav-item">
-              <a className="nav-link" href="/explorar">
-                Explorar
-              </a>
-            </li>
-            <li className="nav-item">
-              <a className="nav-link" href="/coleccion">
-                Mi Colección
-              </a>
-            </li>
-            <li className="nav-item">
-              <a className="nav-link" href="/estadisticas">
-                Estadísticas
-              </a>
-            </li>
+            {navigationItems.map((item) => (
+              <li className="nav-item" key={item.to}>
+                <NavLink
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `nav-link${isActive ? ' active' : ''}`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
           </ul>
           <div className="d-flex flex-column flex-lg-row gap-2">
-            <a className="btn btn-outline-light" href="/login">
+            <Link className="btn btn-outline-light" to="/login">
               Iniciar sesión
-            </a>
-            <a className="btn btn-primary" href="/registro">
+            </Link>
+            <Link className="btn btn-primary" to="/register">
               Registro
-            </a>
+            </Link>
           </div>
         </div>
       </div>
