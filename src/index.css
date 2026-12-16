@@ -2,6 +2,26 @@
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+
+  --nintentrack-primary: #E60012;
+  --nintentrack-primary-dark: #B5000E;
+  --nintentrack-primary-darker: #8F000B;
+  --nintentrack-primary-soft: #FFF0F1;
+  --nintentrack-dark: #1D2029;
+  --nintentrack-light: #F5F6F8;
+  --nintentrack-surface: #FFFFFF;
+  --nintentrack-text: #242832;
+  --nintentrack-border: #DFE3E8;
+
+  --bs-primary: var(--nintentrack-primary);
+  --bs-primary-rgb: 230, 0, 18;
+  --bs-body-bg: var(--nintentrack-light);
+  --bs-body-color: var(--nintentrack-text);
+  --bs-link-color: var(--nintentrack-primary);
+  --bs-link-color-rgb: 230, 0, 18;
+  --bs-link-hover-color: var(--nintentrack-primary-dark);
+  --bs-link-hover-color-rgb: 181, 0, 14;
+  --bs-border-color: var(--nintentrack-border);
 }
 
 * {
@@ -12,8 +32,84 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background-color: var(--nintentrack-light);
+  color: var(--nintentrack-text);
 }
 
 #root {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
+}
+
+.btn-primary {
+  --bs-btn-color: #FFFFFF;
+  --bs-btn-bg: var(--nintentrack-primary);
+  --bs-btn-border-color: var(--nintentrack-primary);
+  --bs-btn-hover-color: #FFFFFF;
+  --bs-btn-hover-bg: var(--nintentrack-primary-dark);
+  --bs-btn-hover-border-color: var(--nintentrack-primary-dark);
+  --bs-btn-focus-shadow-rgb: 230, 0, 18;
+  --bs-btn-active-color: #FFFFFF;
+  --bs-btn-active-bg: var(--nintentrack-primary-darker);
+  --bs-btn-active-border-color: var(--nintentrack-primary-darker);
+  --bs-btn-disabled-color: #FFFFFF;
+  --bs-btn-disabled-bg: var(--nintentrack-primary);
+  --bs-btn-disabled-border-color: var(--nintentrack-primary);
+}
+
+.nintentrack-navbar {
+  background-color: var(--nintentrack-dark);
+  border-bottom: 3px solid var(--nintentrack-primary);
+}
+
+.nintentrack-navbar .navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.nintentrack-brand-icon {
+  color: var(--nintentrack-primary);
+  font-size: 1.6rem;
+}
+
+.nintentrack-navbar .nav-link {
+  font-weight: 500;
+}
+
+.nintentrack-navbar .nav-link.active {
+  text-decoration: underline;
+  text-decoration-color: var(--nintentrack-primary);
+  text-decoration-thickness: 0.2rem;
+  text-underline-offset: 0.45rem;
+}
+
+.nintentrack-welcome {
+  background-color: var(--nintentrack-surface);
+  border: 1px solid var(--nintentrack-border);
+  border-top: 4px solid var(--nintentrack-primary);
+}
+
+.nintentrack-badge {
+  padding: 0.55rem 0.8rem;
+  color: var(--nintentrack-primary);
+  font-weight: 600;
+  background-color: var(--nintentrack-primary-soft);
+  border: 1px solid rgba(230, 0, 18, 0.16);
+}
+
+.nintentrack-footer {
+  color: #FFFFFF;
+  background-color: var(--nintentrack-dark);
+  border-top: 3px solid var(--nintentrack-primary);
+}
+
+.nintentrack-footer a {
+  color: #FFFFFF;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.nintentrack-footer a:hover {
+  color: #FF8088;
 }
